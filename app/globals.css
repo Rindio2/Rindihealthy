@@ -15,8 +15,8 @@
   --radius-md: 24px;
   --radius-lg: 42px;
   --shadow-soft: 0 30px 80px rgb(23 63 53 / 12%);
-  --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Be Vietnam Pro", "Noto Sans", "Segoe UI", Arial, sans-serif;
+  --font-body: "Be Vietnam Pro", "Noto Sans", "Segoe UI", Arial, sans-serif;
 }
 
 @theme inline {
@@ -44,6 +44,28 @@ body {
   font-size: 16px;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+button,
+label,
+summary,
+blockquote {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-kerning: normal;
+  text-wrap: balance;
 }
 
 button,
@@ -137,7 +159,7 @@ canvas {
   font-size: 0.82rem;
   font-weight: 750;
   letter-spacing: 0.01em;
-  line-height: 1;
+  line-height: 1.25;
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -192,7 +214,7 @@ canvas {
   border-bottom: 1px solid currentColor;
   font-size: 0.83rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.25;
 }
 
 .icon-button {
@@ -241,7 +263,7 @@ canvas {
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  line-height: 0.9;
+  line-height: 1.05;
 }
 
 .brand b {
@@ -373,7 +395,7 @@ canvas {
   top: 50%;
   left: clamp(20px, 6.5vw, 108px);
   z-index: 3;
-  width: min(43vw, 690px);
+  width: min(40vw, 640px);
   transform: translateY(-47%);
   pointer-events: none;
 }
@@ -382,19 +404,20 @@ canvas {
   max-width: 760px;
   margin: 18px 0 22px;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.2vw, 7.4rem);
+  font-size: clamp(3rem, 5.5vw, 6.6rem);
   font-weight: 850;
-  letter-spacing: -0.065em;
-  line-height: 0.88;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
   text-transform: uppercase;
 }
 
 .hero-copy h1 em,
 .builder-copy h2 em {
   display: inline-block;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
   text-transform: none;
   transform: rotate(-2deg);
 }
@@ -452,8 +475,8 @@ canvas {
   overflow: hidden;
   font-family: var(--font-display);
   font-size: 21px;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   text-overflow: ellipsis;
   text-transform: uppercase;
   -webkit-box-orient: vertical;
@@ -465,7 +488,7 @@ canvas {
   top: 50%;
   right: clamp(24px, 7vw, 112px);
   z-index: 4;
-  width: min(24vw, 350px);
+  width: min(23vw, 330px);
   transform: translateY(-50%);
   text-align: right;
 }
@@ -478,10 +501,10 @@ canvas {
   width: 100%;
   opacity: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.2vw, 6.5rem);
+  font-size: clamp(2.6rem, 4.5vw, 5.6rem);
   font-weight: 850;
-  letter-spacing: -0.07em;
-  line-height: 0.85;
+  letter-spacing: -0.04em;
+  line-height: 1;
   text-transform: uppercase;
   transform: translateY(28px);
   transition:
@@ -499,7 +522,7 @@ canvas {
   top: 50%;
   right: clamp(24px, 5vw, 78px);
   z-index: 4;
-  width: min(30vw, 430px);
+  width: min(28vw, 410px);
   transform: translateY(-50%);
   text-align: right;
 }
@@ -507,10 +530,10 @@ canvas {
 .hero-final-copy h2 {
   margin: 12px 0 24px;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 8.5rem);
+  font-size: clamp(3rem, 5.7vw, 7rem);
   font-weight: 900;
-  letter-spacing: -0.08em;
-  line-height: 0.75;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
 .ingredient-orbit {
@@ -689,7 +712,8 @@ canvas {
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 850;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
   text-align: center;
   text-transform: uppercase;
 }
@@ -710,8 +734,8 @@ canvas {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 5.3vw, 6.5rem);
   font-weight: 850;
-  letter-spacing: -0.065em;
-  line-height: 0.92;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
   text-transform: uppercase;
 }
 
@@ -775,8 +799,8 @@ canvas {
   margin: 7px 0 0;
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 2.5vw, 2.8rem);
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -819,10 +843,10 @@ canvas {
 .builder-copy h2 {
   margin: 18px 0 26px;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 7rem);
+  font-size: clamp(3rem, 5.5vw, 6.4rem);
   font-weight: 850;
-  letter-spacing: -0.07em;
-  line-height: 0.84;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
   text-transform: uppercase;
 }
 
@@ -877,7 +901,8 @@ canvas {
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 850;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   text-align: center;
 }
 
@@ -1047,8 +1072,8 @@ canvas {
 .product-bottle-label b {
   font-family: var(--font-display);
   font-size: 1rem;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   text-transform: uppercase;
 }
 
@@ -1071,8 +1096,8 @@ canvas {
   margin: 0 0 9px;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.2vw, 2.4rem);
-  letter-spacing: -0.055em;
-  line-height: 0.95;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -1155,8 +1180,8 @@ canvas {
   margin: 15px 0 40px;
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4vw, 4.5rem);
-  letter-spacing: -0.06em;
-  line-height: 0.95;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -1269,7 +1294,8 @@ canvas {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.6vw, 3rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
@@ -1339,7 +1365,8 @@ canvas {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.2vw, 4rem);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -1464,8 +1491,10 @@ canvas {
 
 .reviews-track blockquote {
   margin: 35px 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-body);
   font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -1554,8 +1583,8 @@ canvas {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 4.7vw, 5.4rem);
   font-weight: 850;
-  letter-spacing: -0.065em;
-  line-height: 0.9;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
   text-transform: uppercase;
 }
 
@@ -1630,10 +1659,10 @@ canvas {
 .footer-top h2 {
   margin: 14px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 8.5rem);
+  font-size: clamp(3.2rem, 6vw, 7.2rem);
   font-weight: 850;
-  letter-spacing: -0.075em;
-  line-height: 0.78;
+  letter-spacing: -0.04em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -1740,8 +1769,8 @@ canvas {
   margin: 5px 0 0;
   font-family: var(--font-display);
   font-size: 2.3rem;
-  letter-spacing: -0.06em;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -1769,7 +1798,8 @@ canvas {
   margin: 28px 0 8px;
   font-family: var(--font-display);
   font-size: 2.2rem;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -1823,9 +1853,13 @@ canvas {
   font-size: 0.56rem;
   font-weight: 850;
   text-align: center;
+  display: -webkit-box;
+  line-height: 1.2;
   text-overflow: ellipsis;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .cart-line-title {
@@ -2031,8 +2065,8 @@ canvas {
   font-family: var(--font-display);
   font-size: clamp(3.2rem, 7vw, 8.4rem);
   font-weight: 850;
-  letter-spacing: -0.075em;
-  line-height: 0.84;
+  letter-spacing: -0.04em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -2099,7 +2133,8 @@ canvas {
   margin: 8px 0 2px;
   font-family: var(--font-display);
   font-size: 1.65rem;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   text-transform: uppercase;
 }
 
@@ -2176,8 +2211,8 @@ canvas {
   margin: 0 0 9px;
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.2vw, 3.8rem);
-  letter-spacing: -0.065em;
-  line-height: 0.92;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -2525,7 +2560,8 @@ canvas {
   margin: 3px 0 0;
   font-family: var(--font-display);
   font-size: 1.55rem;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   text-transform: uppercase;
 }
 
@@ -2644,7 +2680,8 @@ canvas {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 850;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   text-transform: uppercase;
 }
 
@@ -2811,7 +2848,8 @@ canvas {
   margin: 8px 0 26px;
   font-family: var(--font-display);
   font-size: 2.2rem;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -2937,7 +2975,8 @@ canvas {
   margin: 25px 0 8px;
   font-family: var(--font-display);
   font-size: 3rem;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   text-transform: uppercase;
 }
 
@@ -3247,8 +3286,8 @@ canvas {
   background: var(--cream);
   font-family: var(--font-display);
   font-size: 1.45rem;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   text-align: center;
   text-transform: uppercase;
 }
@@ -3261,10 +3300,10 @@ canvas {
 .detail-copy h1 {
   margin: 14px 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 6vw, 7rem);
+  font-size: clamp(3.2rem, 5.2vw, 6.2rem);
   font-weight: 850;
-  letter-spacing: -0.075em;
-  line-height: 0.8;
+  letter-spacing: -0.04em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
@@ -3371,11 +3410,35 @@ canvas {
   }
 
   .hero-copy {
-    width: 48vw;
+    left: clamp(20px, 4vw, 52px);
+    width: min(41vw, 470px);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.7rem, 5.2vw, 4.2rem);
   }
 
   .hero-canvas {
-    left: 64%;
+    left: 66%;
+    width: min(46vw, 520px);
+  }
+
+  .hero-stage-copy {
+    right: 3vw;
+    width: 25vw;
+  }
+
+  .hero-stage-copy span {
+    font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  }
+
+  .hero-final-copy {
+    right: 3vw;
+    width: 26vw;
+  }
+
+  .hero-final-copy h2 {
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
   }
 
   .ingredient-orbit {
@@ -3427,7 +3490,9 @@ canvas {
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.7rem, 12vw, 5rem);
+    margin: 12px 0 18px;
+    font-size: clamp(2.35rem, 10.5vw, 4.2rem);
+    line-height: 1.03;
   }
 
   .hero-copy p {
@@ -3470,7 +3535,8 @@ canvas {
   }
 
   .hero-final-copy h2 {
-    font-size: clamp(3rem, 14vw, 6rem);
+    font-size: clamp(2.6rem, 12vw, 5rem);
+    line-height: 1;
   }
 
   .split-heading,
@@ -3633,7 +3699,8 @@ canvas {
   .process-intro h2,
   .subscription-section h2,
   .faq-section h2 {
-    font-size: clamp(2.4rem, 12vw, 3.8rem);
+    font-size: clamp(2.2rem, 10.5vw, 3.5rem);
+    line-height: 1.08;
   }
 
   .split-heading {
@@ -3751,7 +3818,8 @@ canvas {
   .catalog-hero h1,
   .checkout-heading h1,
   .success-hero h1 {
-    font-size: clamp(2.8rem, 14vw, 4.4rem);
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    line-height: 1.05;
   }
 
   .customizer-shell {
