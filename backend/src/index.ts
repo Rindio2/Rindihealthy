@@ -222,7 +222,7 @@ async function shutdown(signal: string, exitCode = 0) {
   process.exit(exitCode);
 }
 
-if (env.NODE_ENV !== "test") {
+if (env.NODE_ENV !== "test" && process.env.VERCEL !== "1") {
   void startServer().catch((error) => {
     logError("server_start_failed", error);
     process.exit(1);

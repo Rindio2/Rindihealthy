@@ -21,6 +21,7 @@ function getBackendUrl() {
 
 const backendUrl = getBackendUrl();
 const isProduction = process.env.NODE_ENV === "production";
+const isVercel = process.env.VERCEL === "1";
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"} https://accounts.google.com`,
@@ -38,8 +39,12 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-  outputFileTracingRoot: path.join(projectDir, ".."),
+  ...(isVercel
+    ? {}
+    : {
+        output: "standalone",
+        outputFileTracingRoot: path.join(projectDir, ".."),
+      }),
   poweredByHeader: false,
   // R3F 9.6/9.7 force-loses a remounted Canvas in development StrictMode.
   // Re-enable dev StrictMode after upstream pmndrs/react-three-fiber#3869 lands.
@@ -52,6 +57,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "@react-three/drei"],
   },
   async rewrites() {
+    if (isVercel) return [];
     return [
       {
         source: "/api/:path*",

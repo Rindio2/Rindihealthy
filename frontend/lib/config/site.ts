@@ -24,7 +24,18 @@ function parseSiteUrl(value: string | undefined): URL {
   }
 }
 
-export const siteUrl = parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+const vercelHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+  process.env.VERCEL_URL?.trim();
+const fallbackSiteUrl = vercelHost
+  ? vercelHost.startsWith("http://") || vercelHost.startsWith("https://")
+    ? vercelHost
+    : `https://${vercelHost}`
+  : DEFAULT_SITE_URL;
+
+export const siteUrl = parseSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || fallbackSiteUrl,
+);
 
 export function absoluteSiteUrl(pathname = "/"): string {
   return new URL(pathname, siteUrl).toString();

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const nodeEnv = process.env.NODE_ENV ?? "development";
 const isTest = nodeEnv === "test";
+const isVercel = process.env.VERCEL === "1";
 
 const rawEnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -9,6 +10,7 @@ const rawEnvSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65_535).default(5001),
   DATABASE_URL: z.string().trim().optional(),
   DATA_STORE: z.enum(["memory", "mongodb"]).optional(),
+  ALLOW_MEMORY_STORE: z.enum(["true", "false"]).optional(),
   CORS_ORIGIN: z.string().trim().optional(),
   SESSION_SECRET: z.string().min(32).optional(),
   ADMIN_USERNAME: z.string().trim().min(3).max(100).optional(),
@@ -20,7 +22,11 @@ const rawEnvSchema = z.object({
   ),
   TRUST_PROXY: z.coerce.number().int().min(0).max(10).default(1),
   BODY_LIMIT: z.string().regex(/^\d+(kb|mb)$/i).default("100kb"),
-  UPLOAD_DIR: z.string().trim().min(1).default("uploads"),
+  UPLOAD_DIR: z
+    .string()
+    .trim()
+    .min(1)
+    .default(isVercel ? "/tmp/uploads" : "uploads"),
   UPLOAD_MAX_BYTES: z.coerce.number().int().min(100_000).max(10_000_000).default(5_242_880),
   SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(60_000).default(10_000),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
@@ -40,10 +46,30 @@ const sessionSecret = raw.SESSION_SECRET;
 const adminUsername = raw.ADMIN_USERNAME;
 const adminPassword = raw.ADMIN_PASSWORD;
 const adminEmail = raw.ADMIN_EMAIL;
-const corsOrigins = (raw.CORS_ORIGIN ?? "")
-  .split(",")
-  .map((origin) => origin.trim().replace(/\/$/, ""))
-  .filter(Boolean);
+const vercelOrigins = isVercel
+  ? [
+      process.env.VERCEL_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+      process.env.VERCEL_BRANCH_URL,
+    ]
+      .map((host) => host?.trim())
+      .filter((host): host is string => Boolean(host))
+      .map((host) =>
+        host.startsWith("http://") || host.startsWith("https://")
+          ? host
+          : `https://${host}`,
+      )
+      .map((origin) => origin.replace(/\/$/, ""))
+  : [];
+const corsOrigins = [
+  ...new Set([
+    ...(raw.CORS_ORIGIN ?? "")
+      .split(",")
+      .map((origin) => origin.trim().replace(/\/$/, ""))
+      .filter(Boolean),
+    ...vercelOrigins,
+  ]),
+];
 
 const configurationErrors: string[] = [];
 if (dataStore === "mongodb" && !raw.DATABASE_URL) {
@@ -62,7 +88,9 @@ if (!sessionSecret) {
 if (raw.NODE_ENV === "production" && corsOrigins.length === 0) {
   configurationErrors.push("CORS_ORIGIN là bắt buộc trong production");
 }
-if (raw.NODE_ENV === "production" && dataStore !== "mongodb") {
+const allowMemoryInProduction =
+  dataStore === "memory" && (isVercel || raw.ALLOW_MEMORY_STORE === "true");
+if (raw.NODE_ENV === "production" && dataStore !== "mongodb" && !allowMemoryInProduction) {
   configurationErrors.push("production bắt buộc dùng DATA_STORE=mongodb");
 }
 if (raw.NODE_ENV === "production" && adminPassword && adminPassword.length < 12) {
