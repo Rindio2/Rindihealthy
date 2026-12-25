@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+/uploads/
+/.test-uploads/
+*.tsbuildinfo
+.env*
+!.env.example
+!.env.*.example
+npm-debug.log*
+.DS_Store
