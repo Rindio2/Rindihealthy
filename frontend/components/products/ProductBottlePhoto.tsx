@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-const DEFAULT_BOTTLE_IMAGE = "/products/rindi-bottle-base.webp";
+const DEFAULT_BOTTLE_IMAGE = "/products/rindi-bottle-cutout.webp";
 const UPLOADED_BOTTLE_PATH = "/api/uploads/products/";
 
 type ProductBottlePhotoProps = {
@@ -38,9 +38,6 @@ export function ProductBottlePhoto({
       className={classes}
       style={{ "--liquid": liquidColor } as CSSProperties}
     >
-      {!hasUploadedBottleImage && (
-        <span className="product-bottle-label-backing" aria-hidden="true" />
-      )}
       <Image
         className={`product-bottle-photo-image${
           hasUploadedBottleImage ? " is-custom" : ""
@@ -55,14 +52,8 @@ export function ProductBottlePhoto({
       />
       {!hasUploadedBottleImage && (
         <>
-          <span
-            className="product-liquid-tint product-liquid-tint-top"
-            aria-hidden="true"
-          />
-          <span
-            className="product-liquid-tint product-liquid-tint-bottom"
-            aria-hidden="true"
-          />
+          <span className="product-liquid-fill" aria-hidden="true" />
+          <span className="product-liquid-gloss" aria-hidden="true" />
         </>
       )}
     </span>

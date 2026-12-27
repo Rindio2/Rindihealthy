@@ -1175,7 +1175,7 @@ canvas {
     transparent 92%
   );
   filter: blur(30px);
-  opacity: 0.82;
+  opacity: 0.68;
   transform: scale(1.16);
   transform-origin: center;
 }
@@ -1291,101 +1291,69 @@ canvas {
 
 .product-bottle-photo {
   position: relative;
+  isolation: isolate;
   display: block;
-  width: min(72%, 148px);
   height: 100%;
-  filter: drop-shadow(0 16px 14px rgb(20 83 45 / 17%));
+  width: auto;
+  max-width: 78%;
+  aspect-ratio: 972 / 1618;
+  filter: drop-shadow(0 16px 18px rgb(15 23 42 / 16%));
 }
 
 .product-bottle-photo.has-custom-image {
   width: min(90%, 190px);
+  max-width: none;
+  aspect-ratio: auto;
 }
 
 .product-bottle-photo-image {
-  z-index: 2;
-  object-fit: contain;
-  clip-path: polygon(
-    36% 7%,
-    56% 7%,
-    59% 9%,
-    58% 20%,
-    60% 22%,
-    60% 25%,
-    64% 29%,
-    68% 32%,
-    71% 38%,
-    76% 88%,
-    75% 92%,
-    70% 95%,
-    34% 95%,
-    29% 93%,
-    27% 89%,
-    21% 44%,
-    21% 38%,
-    24% 32%,
-    30% 28%,
-    29% 24%,
-    26% 22%,
-    25% 9%
-  );
-  mix-blend-mode: multiply;
+  z-index: 1;
+  object-fit: fill;
   user-select: none;
 }
 
 .product-bottle-photo-image.is-custom {
-  clip-path: none;
-  mix-blend-mode: normal;
+  object-fit: contain;
 }
 
-.product-bottle-label-backing {
+.product-liquid-fill,
+.product-liquid-gloss {
   position: absolute;
-  top: 40.5%;
-  left: 21%;
-  z-index: 1;
-  width: 59%;
-  height: 38%;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 96%);
-  clip-path: polygon(1% 5%, 97% 0, 100% 94%, 4% 100%);
-  transform: rotate(-1.5deg);
-}
-
-.product-liquid-tint {
-  position: absolute;
-  z-index: 0;
-  display: block;
+  inset: 0;
   pointer-events: none;
+  -webkit-mask-image: url("/products/rindi-bottle-liquid-mask.png");
+  mask-image: url("/products/rindi-bottle-liquid-mask.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.product-liquid-fill {
+  z-index: 2;
   background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--liquid) 76%, white) 0%,
-    var(--liquid) 36%,
-    color-mix(in srgb, var(--liquid) 84%, #5b311f) 67%,
-    color-mix(in srgb, var(--liquid) 70%, white) 100%
+    85deg,
+    color-mix(in srgb, var(--liquid) 84%, white) 18%,
+    var(--liquid) 44%,
+    color-mix(in srgb, var(--liquid) 86%, #1f2937) 72%,
+    color-mix(in srgb, var(--liquid) 88%, white) 88%
   );
-  box-shadow:
-    inset 10px 0 14px rgb(255 255 255 / 22%),
-    inset -8px 0 12px rgb(20 35 25 / 12%);
-  opacity: 0.92;
+  mix-blend-mode: multiply;
 }
 
-.product-liquid-tint-top {
-  top: 31.1%;
-  left: 23.2%;
-  width: 50.2%;
-  height: 10.2%;
-  border-radius: 42% 42% 9% 9% / 8% 8% 18% 18%;
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-  transform: rotate(-0.45deg);
-}
-
-.product-liquid-tint-bottom {
-  top: 77.4%;
-  left: 26.2%;
-  width: 48.4%;
-  height: 14.9%;
-  border-radius: 4% 4% 38% 34%;
-  clip-path: polygon(0 0, 100% 0, 95% 87%, 81% 100%, 18% 100%, 4% 86%);
-  transform: rotate(-0.4deg);
+.product-liquid-gloss {
+  z-index: 3;
+  background: linear-gradient(
+    85deg,
+    transparent 20%,
+    rgb(255 255 255 / 34%) 30%,
+    rgb(255 255 255 / 10%) 37%,
+    transparent 46%,
+    transparent 73%,
+    rgb(255 255 255 / 22%) 78%,
+    transparent 83%
+  );
+  mix-blend-mode: screen;
 }
 
 .hero-canvas .deferred-bottle-viewport>.css-bottle,
@@ -5192,18 +5160,20 @@ canvas {
 .detail-product-photo.product-bottle-photo {
   position: relative;
   z-index: 1;
-  width: min(68%, 360px);
+  width: min(68%, 340px);
+  max-width: none;
   height: auto;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 972 / 1618;
   pointer-events: none;
-  filter: drop-shadow(0 34px 30px rgb(20 83 45 / 19%));
+  filter: drop-shadow(0 34px 30px rgb(15 23 42 / 20%));
 }
 
 .detail-product-photo.product-bottle-photo.has-custom-image {
   width: min(72%, 380px);
+  aspect-ratio: 2 / 3;
 }
 
-.detail-product-photo .product-bottle-photo-image {
+.detail-product-photo .product-bottle-photo-image.is-custom {
   object-fit: contain;
 }
 
@@ -5757,11 +5727,17 @@ canvas {
   }
 
   .product-bottle-photo {
-    width: min(64%, 220px);
+    width: auto;
+    height: 100%;
+    max-width: 78%;
+    aspect-ratio: 972 / 1618;
   }
 
   .products-section .product-bottle-photo {
-    width: min(72%, 112px);
+    width: auto;
+    height: 100%;
+    max-width: 78%;
+    aspect-ratio: 972 / 1618;
   }
 
   .product-bottle-photo.has-custom-image {
