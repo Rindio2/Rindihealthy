@@ -12,7 +12,10 @@ let previousBodyOverflow = "";
 
 function acquireBodyScrollLock() {
   if (scrollLockCount === 0) {
-    previousBodyOverflow = document.body.style.overflow;
+    previousBodyOverflow =
+      document.body.style.overflow === "hidden"
+        ? ""
+        : document.body.style.overflow;
     document.body.style.overflow = "hidden";
   }
 

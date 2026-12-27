@@ -3577,6 +3577,7 @@ canvas {
   flex-direction: column;
   padding: 26px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--cream);
   box-shadow: -18px 0 55px rgb(15 37 75 / 20%);
   will-change: transform;
