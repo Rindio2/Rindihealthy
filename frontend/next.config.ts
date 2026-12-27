@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    unoptimized: isVercel,
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "@react-three/drei"],
