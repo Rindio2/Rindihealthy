@@ -1,64 +1,33 @@
-const receiveTimers = new WeakMap<HTMLElement, number>();
-
-export function triggerCartReceiveFeedback(targetEl: HTMLElement) {
-  const prevTimer = receiveTimers.get(targetEl);
-  if (prevTimer !== undefined) {
-    window.clearTimeout(prevTimer);
-  }
-
-  targetEl.classList.remove("is-cart-receiving");
-  // Force reflow so rapid consecutive clicks restart the bounce cleanly.
-  void targetEl.offsetWidth;
-  targetEl.classList.add("is-cart-receiving");
-
-  const timer = window.setTimeout(() => {
-    targetEl.classList.remove("is-cart-receiving");
-    receiveTimers.delete(targetEl);
-  }, 520);
-  receiveTimers.set(targetEl, timer);
-}
-
-export function flyCardToCart(sourceEl: HTMLElement | null) {
-  if (typeof window === "undefined" || !sourceEl) return;
-
-  const targetEl = document.querySelector<HTMLElement>("[data-cart-target]");
-  if (!targetEl) return;
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  if (reducedMotion || typeof sourceEl.animate !== "function") {
-    triggerCartReceiveFeedback(targetEl);
-    return;
-  }
-
-  const sourceRect = sourceEl.getBoundingClientRect();
-  const targetRect = targetEl.getBoundingClientRect();
+export function flyCardToCart(card: HTMLElement | null) {
   if (
-    sourceRect.width === 0 ||
-    sourceRect.height === 0 ||
-    targetRect.width === 0 ||
-    targetRect.height === 0
+    typeof window === "undefined" ||
+    !card ||
+    typeof card.animate !== "function" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
-    triggerCartReceiveFeedback(targetEl);
     return;
   }
 
-  sourceEl.classList.remove("is-flying-source");
-  void sourceEl.offsetWidth;
-  sourceEl.classList.add("is-flying-source");
-  window.setTimeout(() => {
-    sourceEl.classList.remove("is-flying-source");
-  }, 260);
+  const cartIcon =
+    document.querySelector<Element>("[data-cart-target] svg") ??
+    document.querySelector<Element>("[data-cart-target]");
+  const target = cartIcon?.getBoundingClientRect();
+  if (!target?.width || !target.height) return;
 
-  const ghost = sourceEl.cloneNode(true) as HTMLElement;
-  ghost.removeAttribute("id");
-  ghost.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  const { x, y, width, height } = card.getBoundingClientRect();
+  if (!width || !height) return;
 
-  const sourceCanvases = sourceEl.querySelectorAll("canvas");
-  const ghostCanvases = ghost.querySelectorAll("canvas");
+  const dx = target.x + target.width / 2 - (x + width / 2);
+  const dy = target.y + target.height / 2 - (y + height / 2);
+
+  const clone = card.cloneNode(true) as HTMLElement;
+  clone.removeAttribute("id");
+  clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+  const sourceCanvases = card.querySelectorAll("canvas");
+  const cloneCanvases = clone.querySelectorAll("canvas");
   sourceCanvases.forEach((srcCanvas, idx) => {
-    const destCanvas = ghostCanvases[idx];
+    const destCanvas = cloneCanvases[idx];
     if (!destCanvas) return;
     try {
       destCanvas.width = srcCanvas.width;
@@ -70,91 +39,51 @@ export function flyCardToCart(sourceEl: HTMLElement | null) {
     }
   });
 
-  ghost.classList.add("cart-fly-ghost");
-  ghost.setAttribute("aria-hidden", "true");
-  ghost.setAttribute("inert", "");
-  ghost.style.left = `${sourceRect.left}px`;
-  ghost.style.top = `${sourceRect.top}px`;
-  ghost.style.width = `${sourceRect.width}px`;
-  ghost.style.height = `${sourceRect.height}px`;
-  ghost.style.pointerEvents = "none";
+  clone.classList.add("cart-flight");
+  clone.classList.toggle(
+    "cart-flight--compact",
+    Boolean(card.closest(".products-section")),
+  );
+  clone.inert = true;
+  clone.setAttribute("aria-hidden", "true");
+  Object.assign(clone.style, {
+    left: `${x}px`,
+    top: `${y}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+  });
+  clone.querySelectorAll("img").forEach((img) => {
+    img.loading = "eager";
+  });
+  document.body.append(clone);
 
-  document.body.appendChild(ghost);
-
-  const sx = sourceRect.left + sourceRect.width / 2;
-  const sy = sourceRect.top + sourceRect.height / 2;
-  const tx = targetRect.left + targetRect.width / 2;
-  const ty = targetRect.top + targetRect.height / 2;
-  const dx = tx - sx;
-  const dy = ty - sy;
-  const midX = dx * 0.46;
-  const midY =
-    Math.min(dy * 0.45, dy * 0.25) -
-    Math.min(110, Math.max(48, Math.abs(dx) * 0.16));
-  const tilt = dx >= 0 ? 7 : -7;
-
-  let cleaned = false;
-  const cleanup = () => {
-    if (cleaned) return;
-    cleaned = true;
-    ghost.remove();
+  let removed = false;
+  const remove = () => {
+    if (removed) return;
+    removed = true;
+    clone.remove();
   };
 
-  const receiveTimer = window.setTimeout(() => {
-    triggerCartReceiveFeedback(targetEl);
-  }, 560);
-
-  const anim = ghost.animate(
+  const flight = clone.animate(
     [
+      { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
       {
-        offset: 0,
-        transform: "translate3d(0, 0, 0) scale(1) rotate(0deg)",
-        opacity: 1,
-        borderRadius: "20px",
+        transform: `translate(${dx * 0.25}px, ${dy * 0.25 - 24}px) scale(.7)`,
+        opacity: 0.95,
+        offset: 0.32,
       },
-      {
-        offset: 0.16,
-        transform: `translate3d(0, -10px, 0) scale(0.92) rotate(${tilt * 0.3}deg)`,
-        opacity: 0.98,
-        borderRadius: "24px",
-      },
-      {
-        offset: 0.56,
-        transform: `translate3d(${midX}px, ${midY}px, 0) scale(0.42) rotate(${tilt}deg)`,
-        opacity: 0.92,
-        borderRadius: "36px",
-      },
-      {
-        offset: 0.88,
-        transform: `translate3d(${dx * 0.94}px, ${dy * 0.94}px, 0) scale(0.15) rotate(${tilt * 0.3}deg)`,
-        opacity: 0.72,
-        borderRadius: "56px",
-      },
-      {
-        offset: 1,
-        transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.06) rotate(0deg)`,
-        opacity: 0,
-        borderRadius: "999px",
-      },
+      { transform: `translate(${dx}px, ${dy}px) scale(.1)`, opacity: 0 },
     ],
-    {
-      duration: 680,
-      easing: "cubic-bezier(0.22, 0.82, 0.25, 1)",
-      fill: "forwards",
-    },
+    { duration: 840, easing: "cubic-bezier(.25,.35,.30,1)" },
   );
 
-  const safetyTimer = window.setTimeout(() => {
-    window.clearTimeout(receiveTimer);
-    cleanup();
-  }, 900);
-
-  anim.onfinish = () => {
+  const safetyTimer = window.setTimeout(remove, 1000);
+  flight.onfinish = () => {
     window.clearTimeout(safetyTimer);
-    cleanup();
+    remove();
   };
-  anim.oncancel = () => {
+  flight.oncancel = () => {
     window.clearTimeout(safetyTimer);
-    cleanup();
+    remove();
   };
 }

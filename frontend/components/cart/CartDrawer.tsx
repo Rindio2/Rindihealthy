@@ -50,7 +50,7 @@ export function CartDrawer() {
     ).matches;
     const timer = window.setTimeout(
       () => setIsClosing(false),
-      reduced ? 0 : 350,
+      reduced ? 0 : 340,
     );
     return () => window.clearTimeout(timer);
   }, [isClosing]);
@@ -161,12 +161,8 @@ export function CartDrawer() {
         ) : (
           <>
             <div className="cart-items">
-              {items.map((item, index) => (
-                <article
-                  className="cart-line"
-                  key={item.id}
-                  style={{ "--line-index": index } as React.CSSProperties}
-                >
+              {items.map((item) => (
+                <article className="cart-line" key={item.id}>
                   <div
                     className="mini-bottle"
                     style={{ "--liquid": item.liquidColor } as React.CSSProperties}

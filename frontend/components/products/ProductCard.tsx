@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { BottleFallback } from "@/components/3d/BottleFallback";
 import { ProductBottlePhoto } from "@/components/products/ProductBottlePhoto";
+import { MAX_CART_LINES, MAX_ITEM_QUANTITY } from "@/features/cart/cart-domain";
 import { calculateRecipeUnitPrice } from "@/lib/pricing";
 import { getVietnamDateAfterDays } from "@/lib/utils/date";
 import { flyCardToCart } from "@/lib/utils/fly-to-cart";
@@ -53,10 +54,15 @@ export function ProductCard({
   });
 
   function addDefaultPack() {
-    flyCardToCart(cardRef.current);
+    const itemId = `${product.slug}-default`;
+    const state = useCartStore.getState();
+    const existing = state.items.find((entry) => entry.id === itemId);
+    const canAdd = existing
+      ? existing.quantity < MAX_ITEM_QUANTITY
+      : state.items.length < MAX_CART_LINES;
     const deliveryDate = getVietnamDateAfterDays(3);
     addItem({
-      id: `${product.slug}-default`,
+      id: itemId,
       productSlug: product.slug,
       productName: product.name,
       recipeName: product.name,
@@ -81,6 +87,7 @@ export function ProductCard({
         product.basePrice,
       ),
     });
+    if (canAdd) flyCardToCart(cardRef.current);
   }
 
   return (
