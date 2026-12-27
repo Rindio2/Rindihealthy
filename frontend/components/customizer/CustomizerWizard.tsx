@@ -15,9 +15,10 @@ import {
   RefreshCw,
   Sparkles,
 } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { DeferredBottleCanvas } from "@/components/3d/DeferredBottleCanvas";
 import { calculateRecipeUnitPrice } from "@/lib/pricing";
+import { flyCardToCart } from "@/lib/utils/fly-to-cart";
 import { useCartStore } from "@/stores/cart-store";
 import {
   MAX_CUSTOM_INGREDIENTS,
@@ -32,6 +33,7 @@ export function CustomizerWizard() {
   const searchParams = useSearchParams();
   const store = useCustomizerStore();
   const addItem = useCartStore((state) => state.addItem);
+  const previewRef = useRef<HTMLElement>(null);
   const { products, ingredients, fetchCatalog, isLoading } = useCatalogStore();
   const minDate = useMemo(() => getVietnamDateAfterDays(2), []);
 
@@ -183,6 +185,7 @@ export function CustomizerWizard() {
   };
 
   function addToCart() {
+    flyCardToCart(previewRef.current);
     addItem({
       id: `custom-${crypto.randomUUID()}`,
       productSlug: product.slug,
@@ -220,7 +223,7 @@ export function CustomizerWizard() {
       </section>
 
       <div className="customizer-shell">
-        <aside className="customizer-preview">
+        <aside className="customizer-preview" ref={previewRef}>
           <div className="customizer-bottle">
             <DeferredBottleCanvas
               liquidColor={product.liquidColor}

@@ -59,7 +59,6 @@ export function Header() {
   ];
 
   const items = useCartStore((state) => state.items);
-  const cartOpen = useCartStore((state) => state.isOpen);
   const setCartOpen = useCartStore((state) => state.setOpen);
   const count = items.reduce((total, item) => total + item.quantity, 0);
 
@@ -273,6 +272,7 @@ export function Header() {
           {/* Cart Icon Button */}
           <button
             className="icon-button cart-button"
+            data-cart-target="true"
             type="button"
             aria-label={`${t.nav.cart}, ${count} ${t.common.shotsCount}`}
             onClick={() => {
@@ -384,7 +384,7 @@ export function Header() {
         </nav>
       )}
 
-      {cartOpen && <CartDrawer />}
+      <CartDrawer />
       {isAuthModalOpen && <AuthModal />}
       {logoutConfirmOpen && (
         <LogoutConfirmModal

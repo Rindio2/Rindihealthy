@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { calculateRecipeUnitPrice } from "@/lib/pricing";
 import { getVietnamDateAfterDays } from "@/lib/utils/date";
+import { flyCardToCart } from "@/lib/utils/fly-to-cart";
 import { useCartStore } from "@/stores/cart-store";
 import { useCatalogStore } from "@/stores/catalog-store";
 import { useTranslation } from "@/lib/i18n";
@@ -25,6 +26,7 @@ export function QuickQuiz({
   const [selectedChip, setSelectedChip] = useState<string | null>(null);
   const [addedNotice, setAddedNotice] = useState(false);
   const addedNoticeTimerRef = useRef<number | null>(null);
+  const recCardRef = useRef<HTMLDivElement>(null);
   const addItem = useCartStore((state) => state.addItem);
   const storeProducts = useCatalogStore((state) => state.products);
   const storeIngredients = useCatalogStore((state) => state.ingredients);
@@ -155,6 +157,7 @@ export function QuickQuiz({
 
   function handleAddQuickPack() {
     if (!matchedProduct) return;
+    flyCardToCart(recCardRef.current);
     const deliveryDate = getVietnamDateAfterDays(2);
 
     addItem({
@@ -195,7 +198,7 @@ export function QuickQuiz({
   }
 
   return (
-    <div className="recommendation-card">
+    <div className="recommendation-card" ref={recCardRef}>
       {/* LEVEL TABS */}
       <div
         className="recommendation-tabs persona-tabs"

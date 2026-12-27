@@ -29,12 +29,40 @@ export function CartDrawer() {
   const [code, setCode] = useState(discountCode ?? "");
   const [message, setMessage] = useState("");
   const [validating, setValidating] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const totals = useMemo(
     () => calculateCartTotals(items, discountCode),
     [items, discountCode],
   );
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    setIsClosing(!isOpen);
+  }
+
+  useEffect(() => {
+    if (!isClosing) return;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const timer = window.setTimeout(
+      () => setIsClosing(false),
+      reduced ? 0 : 350,
+    );
+    return () => window.clearTimeout(timer);
+  }, [isClosing]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -75,14 +103,15 @@ export function CartDrawer() {
     }
   }
 
-  if (!isOpen) return null;
+  if (!isOpen && !isClosing) return null;
 
   return (
-    <div className="drawer-shell">
+    <div className={`drawer-shell ${isClosing ? "is-closing" : "is-open"}`}>
       <button
         className="drawer-backdrop"
         type="button"
         aria-label={t.common.close}
+        disabled={isClosing}
         onClick={() => setOpen(false)}
       />
       <aside
@@ -107,6 +136,7 @@ export function CartDrawer() {
             className="icon-button"
             type="button"
             aria-label={t.common.close}
+            disabled={isClosing}
             onClick={() => setOpen(false)}
           >
             <X size={21} />
@@ -131,8 +161,12 @@ export function CartDrawer() {
         ) : (
           <>
             <div className="cart-items">
-              {items.map((item) => (
-                <article className="cart-line" key={item.id}>
+              {items.map((item, index) => (
+                <article
+                  className="cart-line"
+                  key={item.id}
+                  style={{ "--line-index": index } as React.CSSProperties}
+                >
                   <div
                     className="mini-bottle"
                     style={{ "--liquid": item.liquidColor } as React.CSSProperties}

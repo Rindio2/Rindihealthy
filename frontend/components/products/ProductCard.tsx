@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { BottleFallback } from "@/components/3d/BottleFallback";
 import { ProductBottlePhoto } from "@/components/products/ProductBottlePhoto";
 import { calculateRecipeUnitPrice } from "@/lib/pricing";
 import { getVietnamDateAfterDays } from "@/lib/utils/date";
+import { flyCardToCart } from "@/lib/utils/fly-to-cart";
 import { useCartStore } from "@/stores/cart-store";
 import { useTranslation } from "@/lib/i18n";
 import type { Product } from "@/types/catalog";
@@ -44,12 +46,14 @@ export function ProductCard({
 }) {
   const { t, formatPrice, language } = useTranslation();
   const addItem = useCartStore((state) => state.addItem);
+  const cardRef = useRef<HTMLElement>(null);
   const ingredientVisuals = product.ingredients.flatMap((name) => {
     const visual = ingredientImageByName[name];
     return visual ? [{ name, ...visual }] : [];
   });
 
   function addDefaultPack() {
+    flyCardToCart(cardRef.current);
     const deliveryDate = getVietnamDateAfterDays(3);
     addItem({
       id: `${product.slug}-default`,
@@ -80,7 +84,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="product-card">
+    <article className="product-card" ref={cardRef}>
       <div className="product-card-top">
         <span>{String(index + 1).padStart(2, "0")}</span>
         <Link href={`/products/${product.slug}`} aria-label={`${t.common.viewDetails} ${product.name}`}>

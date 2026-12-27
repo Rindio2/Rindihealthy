@@ -17,7 +17,7 @@ type CartStore = {
   discountCode?: string;
   isOpen: boolean;
   toast?: string;
-  addItem: (item: CartItem) => void;
+  addItem: (item: CartItem, options?: { openDrawer?: boolean }) => void;
   updateQuantity: (id: string, quantity: number) => void;
   removeItem: (id: string) => void;
   setDiscountCode: (code?: string) => void;
@@ -66,7 +66,7 @@ export const useCartStore = create<CartStore>()(
     (set) => ({
       items: [],
       isOpen: false,
-      addItem: (item) =>
+      addItem: (item, options) =>
         set((state) => {
           const existing = state.items.find((entry) => entry.id === item.id);
           const atLimit = existing
@@ -79,7 +79,7 @@ export const useCartStore = create<CartStore>()(
                 ? `Mỗi công thức tối đa ${MAX_ITEM_QUANTITY} gói`
                 : `Giỏ hàng tối đa ${MAX_CART_LINES} công thức`
               : `${item.recipeName || item.productName} đã vào giỏ`,
-            isOpen: true,
+            isOpen: options?.openDrawer ? true : state.isOpen,
           };
         }),
       updateQuantity: (id, quantity) =>
