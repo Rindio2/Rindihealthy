@@ -3434,6 +3434,7 @@ canvas {
 
 .footer-kicker,
 .footer-label {
+  margin: 0 0 4px;
   color: rgb(250 247 240 / 70%);
   font-size: 0.62rem;
   font-weight: 800;
@@ -3469,9 +3470,22 @@ canvas {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 40px;
   padding: 60px 0;
+}
+
+.footer-brand {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-brand-head {
+  gap: 12px;
 }
 
 .footer-brand .brand-mark {
@@ -3481,6 +3495,7 @@ canvas {
 
 .footer-grid>div:not(:first-child) {
   display: flex;
+  min-width: 0;
   align-items: flex-start;
   flex-direction: column;
   gap: 10px;
@@ -3492,24 +3507,40 @@ canvas {
   gap: 8px;
   color: rgb(250 247 240 / 80%);
   font-size: 0.78rem;
+  transition: color 180ms ease;
+}
+
+.footer-grid a:hover {
+  color: #ffffff;
 }
 
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 10px 30px;
   padding-top: 24px;
   border-top: 1px solid rgb(255 255 255 / 16%);
   color: rgb(250 247 240 / 65%);
   font-size: 0.62rem;
 }
 
+.footer-bottom p {
+  margin: 0;
+}
+
 .footer-brand-tagline {
-  margin-top: 8px;
-  max-width: 280px;
-  font-size: 0.72rem;
-  color: rgb(255 255 255 / 50%);
-  line-height: 1.5;
+  margin: 0;
+  max-width: 300px;
+  color: rgb(255 255 255 / 68%);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .footer-lang-row {
@@ -5605,7 +5636,7 @@ canvas {
   }
 
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-bottom {
@@ -6036,7 +6067,7 @@ canvas {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 18px;
   }
 

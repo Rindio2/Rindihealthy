@@ -18,17 +18,19 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-grid">
-        <div className="brand footer-brand">
-          <Image
-            src="/favicon-optimized.png"
-            alt=""
-            aria-hidden="true"
-            className="brand-logo-img footer-logo-img"
-            width={256}
-            height={256}
-            sizes="48px"
-          />
-          <span className="brand-name">Rindi Healthy</span>
+        <div className="footer-brand">
+          <Link href="/" className="brand footer-brand-head">
+            <Image
+              src="/favicon-optimized.png"
+              alt=""
+              aria-hidden="true"
+              className="brand-logo-img footer-logo-img"
+              width={256}
+              height={256}
+              sizes="44px"
+            />
+            <span className="brand-name">Rindi Healthy</span>
+          </Link>
           <p className="footer-brand-tagline">
             {t.footer.craftBatchNotice}
           </p>
