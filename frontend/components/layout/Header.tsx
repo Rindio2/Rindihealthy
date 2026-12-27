@@ -131,6 +131,7 @@ export function Header() {
   return (
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+        <div className="site-header-inner">
         <Link
           className="brand"
           href="/"
@@ -150,16 +151,28 @@ export function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label={t.nav.menu}>
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const isActive =
+              item.href === "/products"
+                ? pathname === "/products" || pathname?.startsWith("/products/")
+                : !item.href.startsWith("/#") && pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
           {/* Language Switcher */}
           <LanguageSwitcher variant="header" className="header-lang-switcher" />
+          <span className="header-divider" aria-hidden="true" />
 
           {/* User Profile / Login Button */}
           {user ? (
@@ -286,6 +299,7 @@ export function Header() {
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
+        </div>
         </div>
       </header>
 
